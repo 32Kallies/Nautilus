@@ -47,11 +47,12 @@ public static partial class EnumExtensions
             var fullName = $"Option{buttonName}";
             var descFullName = $"OptionDesc_{buttonName}";
             GameInputPatcher.CustomButtons[button] = new InputAction(buttonName, actionType);
+            SetBindable(builder);
             if (!string.IsNullOrEmpty(displayName))
             {
                 LanguageHandler.SetLanguageLine(fullName, displayName, language);
             }
-            else if (string.IsNullOrEmpty(Language.main.Get(fullName)))
+            else if (!Language.main.Contains(fullName))
             {
                 InternalLogger.Warn($"Display name for Button '{buttonName}' is not specified and no language key has been found. Setting display name to 'Option{buttonName}'.");
             }
@@ -60,7 +61,7 @@ public static partial class EnumExtensions
             {
                 LanguageHandler.SetLanguageLine(descFullName, tooltip, language);
             }
-            else if (string.IsNullOrEmpty(Language.main.Get(descFullName)))
+            else if (!Language.main.Contains(descFullName))
             {
                 InternalLogger.Debug($"Tooltip was not specified and no existing language line has been found for Button '{buttonName}'.");
             }
@@ -84,7 +85,6 @@ public static partial class EnumExtensions
             Button button = builder;
             GameInputPatcher.Bindings.GetOrAddNew(button).Add(new(device, bindingSet, bindingPath));
             SetBindingDefinition(button, device, bindingSet, bindingPath);
-            SetBindable(builder, device);
         
             return builder;
         }
@@ -118,8 +118,6 @@ public static partial class EnumExtensions
                 GameInputPatcher.Bindings.GetOrAddNew(button).Add(new(device,  GameInput.BindingSet.Secondary, secondaryBindingPath));
                 SetBindingDefinition(button, device, GameInput.BindingSet.Secondary, secondaryBindingPath);
             }
-
-            SetBindable(builder, device);
         
             return builder;
         }
