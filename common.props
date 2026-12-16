@@ -5,6 +5,6 @@
     <PackageReference Include="Unity.InputSystem" Version="1.4.1" />
   </ItemGroup>
   <ItemGroup Condition="'$(Configuration)'=='BZ.STABLE'">
-    <PackageReference Include="Subnautica.BelowZero.GameLibs" Version="53115.0.0-r.0" />
+    <PackageReference Include="Subnautica.BelowZero.GameLibs" Version="53872.0.0-r.0" />
   </ItemGroup>
 </Project>
